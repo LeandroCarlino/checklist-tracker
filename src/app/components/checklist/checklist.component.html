@@ -46,4 +46,11 @@
       <p>No hay items en tu checklist. ¡Agrega uno nuevo!</p>
     </div>
   </ng-template>
+  <app-confirm-modal
+    *ngIf="showConfirm"
+    [title]="'Eliminar item'"
+    [message]="confirmMessage()"
+    (confirm)="onConfirmDelete()"
+    (cancel)="onCancelDelete()">
+  </app-confirm-modal>
 </div>

@@ -1,0 +1,66 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.modal-dialog {
+  width: 90%;
+  max-width: 480px;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-weight: 600;
+  color: #111827;
+}
+
+.modal-body {
+  margin: 1rem 0;
+  color: #374151;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancel {
+  background: #f3f4f6;
+  color: #111827;
+}
+.btn-confirm {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+/* Dark mode */
+:host-context(.dark) .modal-dialog {
+  background: #0b1220;
+}
+:host-context(.dark) .modal-body, :host-context(.dark) .modal-header h3 {
+  color: #e5e7eb;
+}
+:host-context(.dark) .btn-cancel {
+  background: #1f2937;
+  color: #e5e7eb;
+}
+:host-context(.dark) .btn-confirm {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+}
+
