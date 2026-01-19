@@ -1,0 +1,25 @@
+<div class="app-container" [class.dark]="darkMode">
+  <header class="header">
+    <div class="header-main">
+      <div>
+        <h1>Checklist Tracker</h1>
+        <p class="subtitle">Rastrea tus hábitos diarios</p>
+      </div>
+    </div>
+    <button class="theme-toggle" (click)="toggleDarkMode()">
+      <span *ngIf="!darkMode">Modo oscuro</span>
+      <span *ngIf="darkMode">Modo claro</span>
+    </button>
+  </header>
+
+  <main class="main-content">
+    <section class="checklist-section">
+      <app-add-item (itemAdded)="onItemAdded($event)"></app-add-item>
+      <app-checklist 
+        [items]="items"
+        (itemToggled)="onItemToggled($event)"
+        (itemDeleted)="onItemDeleted($event)">
+      </app-checklist>
+    </section>
+  </main>
+</div>

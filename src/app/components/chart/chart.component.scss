@@ -1,0 +1,118 @@
+.calendar-container {
+  width: 100%;
+  font-family: Arial, sans-serif;
+  color: #333;
+
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    .month-year {
+      font-size: 1.25rem;
+      font-weight: bold;
+      margin: 0;
+      text-align: center;
+      flex-grow: 1;
+    }
+
+    .nav-button {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #667eea;
+      padding: 0.5rem;
+      border-radius: 4px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: rgba(102, 126, 234, 0.1);
+      }
+    }
+  }
+
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+
+    .weekday {
+      font-weight: bold;
+      text-align: center;
+      padding: 0.5rem 0;
+      color: #667eea;
+    }
+
+    .day-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding-top: 100%; /* truco para hacer las celdas cuadradas */
+      position: relative;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      background-color: #f0f0f0;
+      transition: background-color 0.2s ease;
+
+      &.empty {
+        background-color: transparent;
+      }
+
+      &.completed {
+        background-color: #667eea; /* Color para días completados */
+        color: white;
+      }
+
+      &.today {
+        border: 2px solid #ffc107; /* Borde para el día actual */
+      }
+
+      span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
+}
+
+// Modo oscuro (heredado desde .app-container.dark)
+:host-context(.dark) .calendar-container {
+  color: #e5e7eb;
+
+  .calendar-header {
+    .nav-button {
+      color: #818cf8;
+
+      &:hover {
+        background-color: rgba(129, 140, 248, 0.1);
+      }
+    }
+  }
+
+  .weekday {
+    color: #818cf8;
+  }
+
+  .day-cell {
+    background-color: #334155;
+    color: #e2e8f0;
+
+    &.empty {
+      background-color: transparent;
+    }
+
+    &.completed {
+      background-color: #6d28d9; /* Morado más oscuro para modo oscuro */
+      color: white;
+    }
+
+    &.today {
+      border-color: #fdba74; /* Naranja más oscuro para modo oscuro */
+    }
+  }
+}

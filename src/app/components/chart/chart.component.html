@@ -1,0 +1,18 @@
+<div class="calendar-container">
+  <div class="calendar-header">
+    <button (click)="previousMonth()" class="nav-button">&lt;</button>
+    <h3 class="month-year">{{ monthNames[currentMonth] }} {{ currentYear }}</h3>
+    <button (click)="nextMonth()" class="nav-button">&gt;</button>
+  </div>
+  <div class="calendar-grid">
+    <div class="weekday" *ngFor="let day of weekDays">{{ day }}</div>
+    <div 
+      class="day-cell"
+      *ngFor="let day of calendarDays"
+      [class.empty]="!day.date"
+      [class.completed]="day.completed"
+      [class.today]="day.date && isToday(day.date)">
+      {{ day.date ? day.date.getDate() : '' }}
+    </div>
+  </div>
+</div>

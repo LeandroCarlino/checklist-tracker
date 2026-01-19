@@ -1,0 +1,206 @@
+.checklist-container {
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin: 0 0 1.5rem 0;
+    color: #333;
+  }
+
+  .items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .checklist-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+
+    &:hover {
+      background: #e9ecef;
+      border-color: #667eea;
+    }
+
+    &.completed {
+      background: #e8f5e9;
+      opacity: 0.8;
+
+      .item-name {
+        text-decoration: line-through;
+        color: #666;
+      }
+    }
+  }
+
+  .item-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .item-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .item-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .checkbox-input {
+    display: none;
+  }
+
+  .checkbox-custom {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #667eea;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    position: relative;
+
+    &::after {
+      content: '';
+      width: 6px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+  }
+
+  .checkbox-input:checked + .checkbox-custom {
+    background: #667eea;
+    border-color: #667eea;
+
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  .item-name {
+    font-size: 1rem;
+    color: #333;
+    transition: all 0.2s ease;
+  }
+
+  .delete-btn {
+    background: transparent;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+      background: rgba(220, 53, 69, 0.1);
+    }
+  }
+
+  .history-btn {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid #e0e7ff;
+    background: #eef2ff;
+    color: #4f46e5;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    &:hover {
+      background: #e0e7ff;
+      border-color: #c7d2fe;
+    }
+  }
+
+  .item-details {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(148, 163, 184, 0.6);
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: #999;
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+    }
+  }
+}
+
+// Modo oscuro (heredado desde .app-container.dark)
+:host-context(.dark) .checklist-container {
+  .section-title {
+    color: #e5e7eb;
+  }
+
+  .checklist-item {
+    background: #1e293b;
+    border-color: #334155;
+
+    &:hover {
+      background: #334155;
+      border-color: #475569;
+    }
+
+    &.completed {
+      background: #064e3b;
+      opacity: 0.9;
+
+      .item-name {
+        color: #a7f3d0;
+      }
+    }
+  }
+
+  .item-name {
+    color: #e5e7eb;
+  }
+
+  .history-btn {
+    border-color: #475569;
+    background: #1e293b;
+    color: #818cf8;
+
+    &:hover {
+      background: #334155;
+      border-color: #64748b;
+    }
+  }
+
+  .item-details {
+    border-top-color: rgba(148, 163, 184, 0.3);
+  }
+
+  .empty-state {
+    color: #9ca3af;
+  }
+}

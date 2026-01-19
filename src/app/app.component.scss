@@ -1,0 +1,99 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.header {
+  position: relative;
+  text-align: center;
+  color: white;
+  margin-bottom: 3rem;
+
+  .header-main {
+    display: flex;
+    justify-content: center;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    opacity: 0.9;
+    font-weight: 300;
+    margin: 0;
+  }
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(15, 23, 42, 0.25);
+  color: #f9fafb;
+  font-size: 0.8rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.4);
+    transform: translateY(-1px);
+  }
+}
+
+.main-content {
+  max-width: 900px; /* Ajusta el ancho según tu preferencia */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr; /* Una columna por defecto */
+  gap: 2rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr; /* Cambiar a una columna incluso en pantallas más grandes para un diseño más vertical */
+  }
+}
+
+.checklist-section {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+// Modo oscuro (cuando .app-container tiene la clase .dark)
+.app-container.dark {
+  background: radial-gradient(circle at top, #1f2937 0%, #020617 60%, #000 100%);
+}
+
+.app-container.dark .header {
+  color: #e5e7eb;
+}
+
+.app-container.dark .checklist-section {
+  background: #020617;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+.app-container.dark .theme-toggle {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 42, 0.5);
+  color: #e5e7eb;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.7);
+  }
+}

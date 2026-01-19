@@ -1,0 +1,49 @@
+<div class="checklist-container">
+  <h2 class="section-title">Mi Checklist</h2>
+  
+  <div class="items-list" *ngIf="items.length > 0; else emptyState">
+    <div 
+      class="checklist-item" 
+      *ngFor="let item of items"
+      [class.completed]="item.completed">
+      <div class="item-header">
+        <label class="item-label">
+          <input 
+            type="checkbox" 
+            [checked]="item.completed"
+            (change)="toggleItem(item.id)"
+            class="checkbox-input">
+          <span class="checkbox-custom"></span>
+          <span class="item-name">{{ item.name }}</span>
+        </label>
+        <div class="item-actions">
+          <button 
+            class="history-btn"
+            type="button"
+            (click)="toggleDetails(item.id)">
+            {{ expandedItemId === item.id ? 'Ocultar historial' : 'Ver historial' }}
+          </button>
+          <button 
+            class="delete-btn"
+            type="button"
+            (click)="deleteItem(item.id)"
+            aria-label="Eliminar item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M12 4L4 12M4 4l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="item-details" *ngIf="expandedItemId === item.id">
+        <app-chart [item]="item"></app-chart>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <p>No hay items en tu checklist. ¡Agrega uno nuevo!</p>
+    </div>
+  </ng-template>
+</div>

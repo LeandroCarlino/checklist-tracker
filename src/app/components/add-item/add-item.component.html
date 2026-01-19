@@ -1,0 +1,20 @@
+<div class="add-item-container">
+  <h2 class="section-title">Agregar Nuevo Item</h2>
+  <div class="input-group">
+    <input 
+      type="text" 
+      [(ngModel)]="itemName"
+      (keypress)="onKeyPress($event)"
+      placeholder="Ej: Hice ejercicio, Leí un libro..."
+      class="item-input">
+    <button 
+      (click)="addItem()"
+      class="add-btn"
+      [disabled]="!itemName.trim()">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      Agregar
+    </button>
+  </div>
+</div>
