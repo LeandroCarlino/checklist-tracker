@@ -4,7 +4,7 @@
   padding: 2rem 1rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   justify-content: flex-start;
 }
 
@@ -57,15 +57,14 @@
 }
 
 .main-content {
-  max-width: 900px; /* Ajusta el ancho según tu preferencia */
+  max-width: 800px; /* Aumentado para contenedores más anchos */
+  width: 100%;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr; /* Una columna por defecto */
   gap: 2rem;
 
-  @media (min-width: 768px) {
-    grid-template-columns: 1fr; /* Cambiar a una columna incluso en pantallas más grandes para un diseño más vertical */
-  }
+
 }
 
 .checklist-section {
