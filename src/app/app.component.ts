@@ -1,8 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
+import { AddItemComponent } from './components/add-item/add-item.component';
+import { ChecklistComponent } from './components/checklist/checklist.component';
 import { ChecklistItem } from './models/checklist-item.model';
 
 @Component({
   selector: 'app-root',
+  imports: [CommonModule, AddItemComponent, ChecklistComponent],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss']
 })

@@ -1,39 +1,38 @@
 # Checklist Tracker
 
-Una aplicación Angular minimalista para rastrear hábitos diarios con checklist y gráficos de progreso.
+Minimalist habit tracker built with **Angular 22** (standalone components) to track daily checklists, monthly completion calendars, and dark/light themes with `localStorage` persistence.
 
-## Características
+**Demo:** https://checklisttracker-neon.vercel.app
 
-- ✅ Checklist interactivo para rastrear hábitos diarios
-- 📊 Gráfico de días cumplidos (últimos 7 días)
-- ➕ Agregar nuevos items personalizados
-- 💾 Persistencia de datos en localStorage
-- 🎨 Diseño minimalista y moderno
+## Features
 
-## Instalación
+- Daily interactive habit checklist
+- Monthly calendar view per habit with real-time completion tracking
+- Add and delete custom habits with confirmation modal
+- Light and dark theme toggle persisted locally
+- 100% client-side persistence via `localStorage`
 
-1. Instala las dependencias:
+## Tech Stack
+
+- Angular 22 (standalone components)
+- TypeScript 6
+- SCSS
+- Vitest (`@angular/build:unit-test`)
+
+## Development
+
 ```bash
 npm install
-```
-
-2. Inicia el servidor de desarrollo:
-```bash
 npm start
 ```
 
-3. Abre tu navegador en `http://localhost:4200`
+### Build & Tests
 
-## Uso
+```bash
+npm run build
+npm test -- --watch=false
+```
 
-- Marca los checkboxes cuando completes una tarea del día
-- Agrega nuevos items usando el formulario
-- Visualiza tu progreso en el gráfico de los últimos 7 días
-- Los datos se guardan automáticamente en tu navegador
+## License
 
-## Tecnologías
-
-- Angular 17
-- Chart.js / ng2-charts
-- SCSS
-- TypeScript
+MIT

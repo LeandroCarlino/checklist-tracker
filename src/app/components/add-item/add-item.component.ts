@@ -1,7 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, Output, EventEmitter } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-add-item',
+  imports: [CommonModule, FormsModule],
   templateUrl: './add-item.component.html',
   styleUrls: ['./add-item.component.scss']
 })

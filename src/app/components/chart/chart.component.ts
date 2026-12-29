@@ -1,8 +1,10 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, OnInit, OnChanges, SimpleChanges, OnDestroy } from '@angular/core';
 import { ChecklistItem } from '../../models/checklist-item.model';
 
 @Component({
   selector: 'app-chart',
+  imports: [CommonModule],
   templateUrl: './chart.component.html',
   styleUrls: ['./chart.component.scss']
 })

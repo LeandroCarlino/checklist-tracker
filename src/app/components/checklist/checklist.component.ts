@@ -1,8 +1,12 @@
+import { CommonModule } from '@angular/common';
 import { Component, Input, Output, EventEmitter, ChangeDetectorRef } from '@angular/core';
 import { ChecklistItem } from '../../models/checklist-item.model';
+import { ChartComponent } from '../chart/chart.component';
+import { ConfirmModalComponent } from '../confirm-modal/confirm-modal.component';
 
 @Component({
   selector: 'app-checklist',
+  imports: [CommonModule, ChartComponent, ConfirmModalComponent],
   templateUrl: './checklist.component.html',
   styleUrls: ['./checklist.component.scss']
 })
